@@ -1,0 +1,3 @@
+arm,run,net,mode,val_return,collisions,episodes,collision_pct,ci_low,ci_high,near_miss_pct,timeout_pct,time_to_pass_s,brake_share_pct
+scratch,0,best,greedy,9.598748540587124,0,2000,0.0,0.0,0.18427397934059364,0.0,0.0,9.5036,23.443480269517273
+scratch,0,last,sampled,8.116236922071565,9,2000,0.45,0.2059688528490358,0.8525141240995149,1.35,0.0,7.590657960823708,12.9617055178724

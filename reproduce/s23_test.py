@@ -46,7 +46,8 @@ if __name__ == '__main__':
             cands['start'] = (m0, c0['extra']['mode'], max(sv['sampled']['ret'], sv['greedy']['ret']))
         for name, (m, mode, vret) in cands.items():
             t0 = time.time(); df = test(m, mode); df['arm'], df['run'], df['net'] = arm, run, name; eps.append(df)
-            s = summarize(df); rows.append(dict(arm=arm, run=run, net=name, mode=mode, val_return=vret, **s))
+            s = summarize(df); u = {'best': best_u, 'last': last_u, 'feasible': feas_u, 'start': 0}[name]
+            rows.append(dict(arm=arm, run=run, net=name, update=u, mode=mode, val_return=vret, **s))
             print(f"{arm} run {run} {name:5s} ({mode}): {s['collision_pct']:.2f}% collisions, {s['time_to_pass_s']:.2f} s, "
                   f"braking {s['brake_share_pct']:.1f}%, val {vret:.2f}  ({time.time()-t0:.0f} s)", flush=True)
         if arm == 'imit':

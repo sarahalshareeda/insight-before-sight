@@ -23,8 +23,9 @@ large language model (LLM). This repository holds everything needed to check the
 | `reproduce/models/` | The trained RSU predictor and the 17 trained policies of the final set (threshold 0.05). |
 | `reproduce/models_control/` | The five control runs and their imitation networks. |
 | `reproduce/models_s22/` | The four networks of supplementary S2.2. |
+| `reproduce/models_s23/` | Fine-tuning under a collision limit (constrained PPO): every validation checkpoint of the five runs from the imitation network and the two runs from random weights. |
 | `reproduce/data/` | Results of the Colab runs: every test episode of the RL and LLM agents, every LLM decision, training logs, and the prompt of variant C+. |
-| `reproduce/out/` | Results of the CPU tests T0 to T9 and of supplementary S2.1 and S2.2. |
+| `reproduce/out/` | Results of the CPU tests T0 to T9, of supplementary S2.1 and S2.2, and of the constrained PPO runs (`S23_*`). |
 | `reproduce/figs/` | Result figures built by `make_figures.py`, with the values and counts behind the braking figures. |
 
 ## Quick start (CPU)
@@ -62,8 +63,14 @@ All tests use the 2,000 test scenarios (seeds 10,000 to 11,999) at hesitation le
 | T9 | `python rerun_tests.py T9` | Control runs (imitation start, no V2X) at each hesitation level. | Table III, Sec. IV-B |
 | S2.1 | `python s21_rule_variants.py` | Rule variants on 3,000 validation scenarios (seeds 50,000 to 52,999). | Table S1 |
 | S2.2 | `python s22_privileged_critic.py 1 2` | Fine-tuning with a privileged critic (scheme 1 or 2, run 2 or 4). | S2.2 |
+| S23 | `python s23_constrained_ppo.py imit 0` | Fine-tuning under a collision limit of 0.30% (PPO-Lagrangian); `imit 0` to `imit 4`, `scratch 0`, `scratch 1`. About 17 min per imitation run and 34 min per random-weight run on one CPU core. | Constrained PPO |
+| S23 | `python s23_test.py` | Tests the imitation, best, and last networks of each run on the 2,000 test scenarios, and applies the validation selection. | Constrained PPO |
+| S23 | `python s23_rule_frontier.py` | The rule at seven thresholds, and the oracle rule, on the test scenarios. | Constrained PPO |
+| S23 | `python s23_no_intention.py imit 0`, `python s23_v2x_off.py scratch 0` | Best checkpoints with the intention held at its prior, and with V2X switched off. | Constrained PPO |
+| S23 | `python s23_analyze.py` | Pooled results and paired tests (McNemar, sign-flip, bootstrap). | Constrained PPO |
 
 `python train_control.py 0 1 2 3 4` retrains the control runs into `models_control/`.
+`python s23_figure.py` and `python s23_figure_training.py` build the trade-off and training figures of the constrained runs.
 
 The LLM results (variants zero-shot to C+, hesitation, and faults) need a GPU and come from `notebooks/llm_agent.ipynb`.
 Their episodes and decisions are in `reproduce/data/`, named by the key of each prompt variant.

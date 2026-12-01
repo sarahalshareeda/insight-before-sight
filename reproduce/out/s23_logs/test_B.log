@@ -2,3 +2,13 @@ PyTorch device: cpu
 imit run 1: best u280, last u292, fastest feasible u292
 imit run 1 best  (sampled): 0.05% collisions, 8.82 s, braking 27.7%, val 10.51  (62 s)
 imit run 1 last  (sampled): 0.05% collisions, 8.28 s, braking 24.0%, val 9.59  (119 s)
+imit run 1 start (greedy): 0.30% collisions, 7.84 s, braking 24.2%, val 9.49  (67 s)
+  paper's selection keeps: best
+imit run 3: best u280, last u292, fastest feasible u280
+imit run 3 best  (greedy): 0.05% collisions, 8.84 s, braking 32.2%, val 9.59  (56 s)
+imit run 3 last  (sampled): 0.10% collisions, 8.75 s, braking 31.8%, val 8.58  (63 s)
+imit run 3 start (sampled): 0.15% collisions, 8.37 s, braking 27.4%, val 9.43  (61 s)
+  paper's selection keeps: best
+scratch run 0: best u480, last u585, fastest feasible u480
+scratch run 0 best  (greedy): 0.00% collisions, 9.50 s, braking 23.4%, val 9.60  (61 s)
+scratch run 0 last  (sampled): 0.45% collisions, 7.59 s, braking 13.0%, val 8.12  (54 s)

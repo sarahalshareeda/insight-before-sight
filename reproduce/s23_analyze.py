@@ -44,6 +44,11 @@ def matrix(df, col):
 
 if __name__ == '__main__':
     summ = pd.concat([pd.read_csv(f) for f in sorted(glob.glob('out/S23_test_*_run*_summary.csv'))], ignore_index=True)
+    if 'update' not in summ:  # older summaries: take the checkpoint numbers from the training records
+        import json
+        rec = {(r['arm'], r['run']): r for r in (json.load(open(f)) for f in glob.glob('out/S23_*_run[0-9].json'))}
+        summ.insert(3, 'update', [{'best': rec[(a, r)]['best']['update'], 'last': rec[(a, r)]['final']['update'], 'start': 0}.get(n)
+                                  for a, r, n in zip(summ.arm, summ.run, summ.net)])
     eps = pd.concat([pd.read_csv(f) for f in sorted(glob.glob('out/S23_test_*_run*_episodes.csv'))], ignore_index=True)
     t0 = pd.read_csv('out/T0_nominal_check_episodes.csv')
 
@@ -99,3 +104,15 @@ if __name__ == '__main__':
     print(summ[summ.net != 'selected'][['arm', 'run', 'net', 'update', 'mode', 'val_return', 'collisions', 'collision_pct',
                                         'time_to_pass_s', 'brake_share_pct']].to_string(index=False, float_format=lambda x: f'{x:.2f}'))
     print(summ[summ.net == 'selected'][['arm', 'run', 'mode']].rename(columns={'mode': 'kept'}).to_string(index=False))
+
+    # Each network against the rule and the oracle rule (exact McNemar, time difference with a bootstrap interval).
+    orc = pd.read_csv('out/T6_defensive_episodes.csv'); orc = orc[orc.policy.str.contains('oracle')].sort_values('ep')
+    print('\nEach network against the rule and the oracle rule:')
+    sel_eps = eps[eps.net == 'selected']
+    for (arm, run, name), g in eps[eps.net.isin(['best', 'selected'])].groupby(['arm', 'run', 'net']):
+        g = g.sort_values('ep'); out = f'{arm} run {run} {name:8s}: {int(g.collision.sum())} collisions, {g[g.passed].time.mean():.2f} s'
+        for ref_name, ref in (('rule', rule), ('oracle', orc)):
+            n10, n01, p = mcnemar_exact(g.collision.to_numpy(), ref.collision.to_numpy())
+            d, l, h = time_diff(g.time.to_numpy()[None], g.passed.to_numpy()[None], ref.time.to_numpy()[None], ref.passed.to_numpy()[None])
+            out += f' | vs {ref_name} {n10}/{n01} p={p:.2f}, {d:+.2f} s [{l:+.2f}, {h:+.2f}]'
+        print(out)

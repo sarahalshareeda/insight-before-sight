@@ -1,0 +1,18 @@
+PyTorch device: cpu
+scratch run 0: start None validation None
+  update 40/585: val return 6.41, collisions 7, time 8.69 s, lambda 796, train collisions 1.13%  (119 s)
+  update 80/585: val return 4.26, collisions 7, time 10.30 s, lambda 5276, train collisions 0.88%  (256 s)
+  update 120/585: val return 7.18, collisions 0, time 11.08 s, lambda 10000, train collisions 0.38%  (406 s)
+  update 160/585: val return 6.55, collisions 3, time 10.29 s, lambda 8278, train collisions 0.14%  (544 s)
+  update 200/585: val return 6.25, collisions 1, time 11.35 s, lambda 5617, train collisions 0.17%  (683 s)
+  update 240/585: val return 8.08, collisions 1, time 10.09 s, lambda 3474, train collisions 0.12%  (815 s)
+  update 280/585: val return 7.52, collisions 6, time 8.41 s, lambda 2254, train collisions 0.15%  (942 s)
+  update 320/585: val return 5.95, collisions 11, time 7.57 s, lambda 2485, train collisions 0.28%  (1067 s)
+  update 360/585: val return 5.76, collisions 8, time 9.00 s, lambda 3995, train collisions 0.43%  (1206 s)
+  update 400/585: val return 7.83, collisions 0, time 10.69 s, lambda 4647, train collisions 0.25%  (1349 s)
+  update 440/585: val return 8.65, collisions 0, time 10.13 s, lambda 3094, train collisions 0.08%  (1492 s)
+  update 480/585: val return 9.25, collisions 0, time 9.72 s, lambda 1562, train collisions 0.02%  (1629 s)
+  update 520/585: val return 8.38, collisions 8, time 6.90 s, lambda 736, train collisions 0.05%  (1756 s)
+  update 560/585: val return 7.69, collisions 9, time 7.04 s, lambda 1677, train collisions 0.89%  (1886 s)
+  update 585/585: val return 8.12, collisions 7, time 7.56 s, lambda 4040, train collisions 0.66%  (1979 s)
+RESULT {"arm": "scratch", "run": 0, "limit_pct": 0.3, "start_mode": null, "start_val": null, "best": {"update": 480, "lam": 1561.930584874277, "train_coll_pct": 0.02242737359799344, "ret": 9.247384012948793, "collisions": 0, "time": 9.7215}, "best_greedy": {"ret": 9.598748540587124, "collisions": 0, "time": 9.4921}, "final": {"update": 585, "lam": 4039.9850660757797, "train_coll_pct": 0.6613014339242338, "ret": 8.116236922071565, "collisions": 7, "time": 7.560221550855993}, "minutes": 33.50642405748367}

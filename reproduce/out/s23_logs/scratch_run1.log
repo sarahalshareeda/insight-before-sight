@@ -1,0 +1,18 @@
+PyTorch device: cpu
+scratch run 1: start None validation None
+  update 40/585: val return 5.57, collisions 12, time 7.37 s, lambda 835, train collisions 1.10%  (117 s)
+  update 80/585: val return 5.49, collisions 1, time 11.59 s, lambda 8293, train collisions 1.00%  (265 s)
+  update 120/585: val return 5.99, collisions 3, time 10.72 s, lambda 10000, train collisions 0.31%  (408 s)
+  update 160/585: val return 7.26, collisions 1, time 10.66 s, lambda 8309, train collisions 0.14%  (548 s)
+  update 200/585: val return 7.76, collisions 2, time 9.90 s, lambda 5426, train collisions 0.07%  (684 s)
+  update 240/585: val return 7.79, collisions 0, time 10.79 s, lambda 3804, train collisions 0.27%  (823 s)
+  update 280/585: val return 8.13, collisions 0, time 10.45 s, lambda 3137, train collisions 0.19%  (963 s)
+  update 320/585: val return 8.66, collisions 0, time 10.09 s, lambda 2224, train collisions 0.13%  (1102 s)
+  update 360/585: val return 6.14, collisions 0, time 11.86 s, lambda 2442, train collisions 0.78%  (1244 s)
+  update 400/585: val return 8.29, collisions 0, time 10.31 s, lambda 4256, train collisions 0.28%  (1379 s)
+  update 440/585: val return 8.76, collisions 0, time 10.00 s, lambda 3160, train collisions 0.10%  (1511 s)
+  update 480/585: val return 7.77, collisions 8, time 7.37 s, lambda 1646, train collisions 0.03%  (1636 s)
+  update 520/585: val return 8.85, collisions 0, time 9.92 s, lambda 2962, train collisions 0.74%  (1771 s)
+  update 560/585: val return 8.81, collisions 0, time 9.98 s, lambda 4632, train collisions 0.27%  (1903 s)
+  update 585/585: val return 9.05, collisions 0, time 9.79 s, lambda 3862, train collisions 0.13%  (2000 s)
+RESULT {"arm": "scratch", "run": 1, "limit_pct": 0.3, "start_mode": null, "start_val": null, "best": {"update": 585, "lam": 3862.4272010988257, "train_coll_pct": 0.13085372653137672, "ret": 9.051992134103461, "collisions": 0, "time": 9.7859}, "best_greedy": {"ret": 9.580388141951435, "collisions": 0, "time": 9.3992}, "final": {"update": 585, "lam": 3862.4272010988257, "train_coll_pct": 0.13085372653137672, "ret": 9.051992134103461, "collisions": 0, "time": 9.7859}, "minutes": 33.84497570991516}

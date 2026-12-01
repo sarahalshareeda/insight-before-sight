@@ -1,0 +1,11 @@
+PyTorch device: cpu
+imit run 4: start greedy validation {'greedy': {'ret': 10.088087901869878, 'collisions': 2, 'time': 8.063527054108217}, 'sampled': {'ret': 9.121857524462158, 'collisions': 4, 'time': 8.001606425702812}}
+  update 40/292: val return 6.97, collisions 8, time 7.91 s, lambda 624, train collisions 0.69%  (118 s)
+  update 80/292: val return 8.94, collisions 8, time 6.42 s, lambda 2031, train collisions 0.70%  (246 s)
+  update 120/292: val return 5.05, collisions 16, time 6.18 s, lambda 5256, train collisions 0.71%  (381 s)
+  update 160/292: val return 11.11, collisions 3, time 6.76 s, lambda 10000, train collisions 0.64%  (511 s)
+  update 200/292: val return 10.66, collisions 3, time 7.11 s, lambda 10000, train collisions 0.32%  (638 s)
+  update 240/292: val return 9.43, collisions 2, time 8.61 s, lambda 8842, train collisions 0.16%  (769 s)
+  update 280/292: val return 9.24, collisions 0, time 9.67 s, lambda 5876, train collisions 0.12%  (902 s)
+  update 292/292: val return 9.15, collisions 0, time 9.74 s, lambda 5022, train collisions 0.09%  (966 s)
+RESULT {"arm": "imit", "run": 4, "limit_pct": 0.3, "start_mode": "greedy", "start_val": {"greedy": {"ret": 10.088087901869878, "collisions": 2, "time": 8.063527054108217}, "sampled": {"ret": 9.121857524462158, "collisions": 4, "time": 8.001606425702812}}, "best": {"update": 160, "lam": 10000.00000000001, "train_coll_pct": 0.6424850316198553, "ret": 11.110513838208911, "collisions": 3, "time": 6.756469408224675}, "best_greedy": {"ret": 10.799954301156895, "collisions": 4, "time": 6.598594377510041}, "final": {"update": 292, "lam": 5022.33053257535, "train_coll_pct": 0.08839917014772733, "ret": 9.147060621525455, "collisions": 0, "time": 9.744100000000001}, "minutes": 16.475535897413888}

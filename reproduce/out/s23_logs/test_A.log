@@ -1,0 +1,3 @@
+PyTorch device: cpu
+imit run 0: best u120, last u292, fastest feasible u292
+imit run 0 best  (greedy): 0.35% collisions, 7.01 s, braking 21.1%, val 10.40  (46 s)

@@ -21,11 +21,11 @@ for f in sorted(glob.glob('out/S23_*_run[0-9].json')):
     axs[0].plot(x, [p['lam'] for p in c], color=col, ls=ls, lw=0.8, marker='o', ms=1.8, label=lab)
     axs[1].plot(x, [p['train_coll_pct'] for p in c], color=col, ls=ls, lw=0.8, marker='o', ms=1.8)
     axs[2].plot(x, [p['time'] for p in c], color=col, ls=ls, lw=0.8, marker='o', ms=1.8)
-axs[0].set_yscale('log'); axs[0].set_ylabel(r'Multiplier $\lambda$ (s per collision)')
+axs[0].set_yscale('log'); axs[0].set_ylabel(r'Multiplier $\lambda$ (sec per collision)')
 axs[1].axhline(0.30, color=DGRAY, ls=':', lw=0.8)
 axs[1].set_ylabel('Training collisions (%)')
 axs[2].axhline(7.53, color=DGRAY, ls=':', lw=0.8)
-axs[2].set_ylabel('Validation time to pass (s)')
+axs[2].set_ylabel('Validation time to pass (sec)')
 for a, t in zip(axs, 'abc'):
     a.set_xlabel(r'Decisions ($\times 10^5$)'); a.grid(color='0.9', lw=0.5); a.set_axisbelow(True)
     a.set_title(f'({t})', fontsize=7, loc='left')

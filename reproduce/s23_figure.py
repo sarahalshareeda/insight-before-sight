@@ -41,7 +41,7 @@ ax.scatter(best.collision_pct, best.time_to_pass_s, s=12, color=RED, zorder=3, l
 ax.scatter(scr.collision_pct, scr.time_to_pass_s, s=14, marker='^', color=PINK, edgecolor=RED, lw=0.5, zorder=3, label='Constrained PPO, random weights (2 runs)')
 ax.scatter(orc.collision_pct, orc.time_to_pass_s, s=40, marker='*', color=BLUE, zorder=4, label='Oracle rule')
 ax.scatter(floor.collision_pct, floor.time_to_pass_s, s=12, marker='s', color=LGRAY, zorder=3, label='Floor alone')
-ax.set_xlabel('Collision rate (%)'); ax.set_ylabel('Mean time to pass (s)')
+ax.set_xlabel('Collision rate (%)'); ax.set_ylabel('Mean time to pass (sec)')
 ax.set_xlim(-0.05, 1.55); ax.set_ylim(5.8, 10.6)
 ax.grid(color='0.9', lw=0.5, zorder=0); ax.set_axisbelow(True)
 ax.legend(loc='upper right', frameon=False, handlelength=1.2, borderaxespad=0.2)

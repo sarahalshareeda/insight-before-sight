@@ -2,10 +2,10 @@ cff-version: 1.2.0
 message: "If you use this code or these results, please cite the paper and this repository."
 title: "Insight Before Sight: code, models, and results"
 type: software
-version: 1.0.0
-date-released: 2026-11-18
+version: 1.1.0
+date-released: 2026-12-03
 license: MIT
-doi: 10.5281/zenodo.24338376
+doi: 10.5281/zenodo.24338375
 repository-code: "https://github.com/sarahalshareeda/insight-before-sight"
 authors:
   - family-names: Al-Shareeda

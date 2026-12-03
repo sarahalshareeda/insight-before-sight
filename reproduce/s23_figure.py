@@ -23,7 +23,7 @@ keep = summ[(summ.arm == 'imit') & (summ.net == 'selected')].set_index('run')['m
 best = pd.concat([summ[(summ.arm == 'imit') & (summ.run == r) & (summ.net == keep[r])] for r in sorted(keep.index)])
 scr = summ[(summ.arm == 'scratch') & (summ.net == 'best')]
 
-fig, ax = plt.subplots(figsize=(3.5, 2.1))
+fig, ax = plt.subplots(figsize=(3.5, 2.0))
 ax.plot(rules.collision_pct, rules.time_to_pass_s, '-o', color=DGRAY, ms=2.5, lw=0.8, zorder=2, label=r'Rule, $\tau$ = 0 to 0.3')
 for _, r in rules.iterrows():
     off = {0.0: (4, 1), 0.3: (4, -5)}

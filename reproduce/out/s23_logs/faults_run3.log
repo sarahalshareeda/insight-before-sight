@@ -1,0 +1,12 @@
+PyTorch device: cpu
+run 3 | hesitation | h = 0.0                      | 0.05% | 8.73 s | brake 31.6% (61 s)
+run 3 | hesitation | h = 0.4                      | 0.05% | 8.94 s | brake 32.8% (61 s)
+run 3 | hesitation | h = 0.6                      | 0.05% | 9.03 s | brake 33.2% (59 s)
+run 3 | hesitation | h = 0.8                      | 0.00% | 9.10 s | brake 33.6% (60 s)
+run 3 | T1 | 10% loss                     | 0.10% | 8.86 s | brake 32.4% (59 s)
+run 3 | T1 | 30% loss                     | 0.10% | 8.87 s | brake 32.7% (58 s)
+run 3 | T1 | RSU down                     | 1.45% | 6.15 s | brake 13.1% (41 s)
+run 3 | T1 | +300 ms delay                | 0.05% | 9.00 s | brake 34.4% (57 s)
+run 3 | T1 | +500 ms delay                | 0.05% | 9.10 s | brake 35.7% (61 s)
+run 3 | T2 | bursty 10% loss, 0.5 s bursts | 0.05% | 8.74 s | brake 31.9% (60 s)
+run 3 | T2 | bursty 30% loss, 0.5 s bursts | 0.20% | 8.70 s | brake 31.8% (58 s)

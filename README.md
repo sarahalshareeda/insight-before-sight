@@ -126,3 +126,14 @@ reference.
 |---|---|---|
 | 1.1.0 | Dec 3, 2026 | Adds fine-tuning under a collision limit (PPO-Lagrangian): training, models, tests under every condition of the paper, statistics, and figures (`s23_*` scripts, `models_s23/`, `out/S23_*`). |
 | 1.0.0 | Nov 18, 2026 | Code, models, and results of the paper as first submitted. DOI: https://doi.org/10.5281/zenodo.24338376. |
+
+## About the lab
+
+This repository is part of the [Saiiara Research Lab](https://claude.ai/artifact/Vm1MHphNNtptPfYcsDYwWd) at Universiti Malaya. Saiiara stands for Security and AI for Intelligent Autonomy and Resilient Architectures. The lab studies how AI and security meet in connected and autonomous systems on land, in the air, and at sea.
+
+The lab is led by Dr. Sarah Al-Shareeda, Senior Lecturer, Department of Computer Systems and Technology, Faculty of Computer Science and Information Technology, Universiti Malaya.
+
+- Lab website: https://claude.ai/artifact/Vm1MHphNNtptPfYcsDYwWd
+- ORCID: https://orcid.org/0000-0001-6337-0453
+- Google Scholar: https://scholar.google.com/citations?user=ygtTtgQAAAAJ
+- Contact: salshareeda@um.edu.my

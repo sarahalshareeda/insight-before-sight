@@ -34,7 +34,7 @@ YLAB = [r'Multiplier $\lambda$', 'Training collisions (%)', 'Validation time to 
 TITLE = [r'Multiplier $\lambda$', 'Training collisions', 'Validation time to pass']
 YLIM = [(300, 1.6e4), (0, 1.25), (5.3, 12.4)]
 
-fig, axs = plt.subplots(2, 3, figsize=(7.16, 3.7), gridspec_kw={'hspace': 0.85, 'wspace': 0.32})
+fig, axs = plt.subplots(2, 3, figsize=(7.16, 4.15), gridspec_kw={'hspace': 1.2, 'wspace': 0.32})
 
 
 def references(ax, k, xt, ha='right', rule_label='Calibrated rule, 7.53 sec'):
@@ -74,7 +74,7 @@ i1 = int(np.argmax(mean['coll']))                      # 1: highest collision ra
 i2 = int(np.argmax(mean['lam']))                       # 2: highest multiplier
 i3 = len(x) - 1                                        # 3: slow and below the limit at the end
 step(axs[0, 1], x[i1], mean['coll'][i1], 1, 0, 13)
-step(axs[0, 2], x[i1], mean['time'][i1], 1, 0, -12)
+step(axs[0, 2], x[i1], mean['time'][i1], 1, 0, -10)
 step(axs[0, 0], x[i2], mean['lam'][i2], 2, 0, 11)
 step(axs[0, 1], x[i3], mean['coll'][i3], 3, 12, 0)
 step(axs[0, 2], x[i3], mean['time'][i3], 3, 12, 0)
@@ -124,6 +124,29 @@ for row in (0, 1):
                      frameon=True, fancybox=False, framealpha=1, edgecolor=BLACK, handlelength=2.6,
                      columnspacing=1.6, borderpad=0.4, borderaxespad=0)
     leg.get_frame().set_linewidth(0.6)
+
+# key to the circled numbers: a framed box centered under the top row
+STEPS = ['Faster, more collisions', r'$\lambda$ at its highest', 'Slower, fewer collisions',
+         r'$\lambda$ falls']
+renderer = fig.canvas.get_renderer()
+W, H = fig.get_window_extent(renderer).width, fig.get_window_extent(renderer).height
+y_key = axs[0, 0].get_position().y0 - 0.118
+items = [fig.text(0, y_key, 'Steps of one cycle, on the mean:', fontsize=6.5, ha='left', va='center')]
+for n, label in enumerate(STEPS, start=1):
+    items.append(fig.text(0, y_key, str(n), fontsize=6.5, fontweight='bold', ha='left', va='center',
+                          bbox=dict(boxstyle='circle,pad=0.18', fc='white', ec=BLACK, lw=0.6)))
+    items.append(fig.text(0, y_key, label, fontsize=6.5, ha='left', va='center'))
+gaps = [0.014] + [0.008, 0.024] * len(STEPS)
+widths = [it.get_window_extent(renderer).width / W for it in items]
+total = sum(widths) + sum(gaps[:-1])
+left, right = axs[0, 0].get_position().x0, axs[0, 2].get_position().x1
+xk = (left + right) / 2 - total / 2
+for it, w, g in zip(items, widths, gaps):
+    it.set_x(xk)
+    xk += w + g
+pad_x, half_h = 0.008, 0.026
+fig.add_artist(plt.Rectangle(((left + right) / 2 - total / 2 - pad_x, y_key - half_h), total + 2 * pad_x, 2 * half_h,
+                             transform=fig.transFigure, fill=False, ec=BLACK, lw=0.6))
 
 fig.savefig('figs/figS23_training.pdf', bbox_inches='tight', pad_inches=0.02)
 fig.savefig('figs/figS23_training.png', bbox_inches='tight', pad_inches=0.02, dpi=200)

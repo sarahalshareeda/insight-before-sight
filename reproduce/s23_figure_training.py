@@ -34,7 +34,7 @@ YLAB = [r'Multiplier $\lambda$', 'Training collisions (%)', 'Validation time to 
 TITLE = [r'Multiplier $\lambda$', 'Training collisions', 'Validation time to pass']
 YLIM = [(300, 1.6e4), (0, 1.25), (5.3, 12.4)]
 
-fig, axs = plt.subplots(2, 3, figsize=(7.16, 3.7), gridspec_kw={'hspace': 0.75, 'wspace': 0.32})
+fig, axs = plt.subplots(2, 3, figsize=(7.16, 3.7), gridspec_kw={'hspace': 0.85, 'wspace': 0.32})
 
 
 def references(ax, k, xt, ha='right', rule_label='Calibrated rule, 7.53 sec'):
@@ -109,13 +109,21 @@ axs[1, 0].set_yscale('log')
 axs[0, 0].set_ylim(*YLIM[0])
 axs[1, 0].set_ylim(*YLIM[0])
 
-# row headings, with the legend of each row on the same line
+# row headings
 for row, text in ((0, 'From the imitation network (five runs)'), (1, 'From random weights (two runs)')):
     y = axs[row, 0].get_position().y1 + 0.075
     fig.text(0.015, y, text, fontsize=7.5, fontweight='bold', ha='left', va='bottom')
+
+# one framed legend per row, on the line of the row heading, aligned with the right edge of the panels
+for row in (0, 1):
     h, l = axs[row, 0].get_legend_handles_labels()
-    fig.legend(h, l, loc='lower left', bbox_to_anchor=(0.40, y - 0.012), ncol=len(h), frameon=False,
-               handlelength=2.4, columnspacing=1.6, borderaxespad=0)
+    h.append(plt.Line2D([], [], color=BLACK, ls=':', lw=0.8))
+    l.append('Reference value')
+    y = axs[row, 0].get_position().y1 + 0.068
+    leg = fig.legend(h, l, loc='lower right', bbox_to_anchor=(axs[row, 2].get_position().x1, y), ncol=len(h),
+                     frameon=True, fancybox=False, framealpha=1, edgecolor=BLACK, handlelength=2.6,
+                     columnspacing=1.6, borderpad=0.4, borderaxespad=0)
+    leg.get_frame().set_linewidth(0.6)
 
 fig.savefig('figs/figS23_training.pdf', bbox_inches='tight', pad_inches=0.02)
 fig.savefig('figs/figS23_training.png', bbox_inches='tight', pad_inches=0.02, dpi=200)
